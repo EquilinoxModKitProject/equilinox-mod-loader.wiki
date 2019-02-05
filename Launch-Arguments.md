@@ -1,14 +1,35 @@
 ## Launch Arguments
-The Equilinox Mod Loader allows for different launch arguments to be set that change the mod loader's behavior. Setting launch arguments is as easy as launching the game from the command line or a script.
 
-#### `-EmlDebug`
-Enables an extended debugging mode that results in more information about the mod kit and the mod loader being printed to console and saved to the log file.
+##### `-EmlDebug`
+Enables an extended logging mode that prints more information to the `eml.log` file.<br>
+*Debug print: `[LaunchHelper] Extended debugging enabled`*
 
-#### `-EqDebug`
-Disables the code that usually hides Equilinox internal errors and debug messages that otherwise would spam the console.
+##### `-EqDebug`
+Shows hidden Equilinox debug messages and errors. These messages will only show when executing the mod loader from command line or an  IDE and are 
+not written to the log file.<br>
+*Debug print: `[LaunchHelper] Equilinox debugging enabled`*
 
-#### `-EmlCfgDir`
-Allows to specify the directory the log file is saved to (default is the Equilinox execution directory). Only the target directory should be specified, not a file name: `-EmlCfgDir="C:/Program Files/Steam/steamapps/common/Equilinox/log"` -> Log is saved to `C:/Program Files/Steam/steamapps/common/Equilinox/log/emk.log`.
+##### `-EqDir`
+In combination with an absolute path to a directory, allows the location of the Equilinox installation directory to be set manually. If not 
+specified further log file, natives and mods directory will be created in this folder.<br>
+*Debug print: `[LaunchHelper] Equilinox directory manually set to 'PATH'`*
 
-#### `-EmlModsDir`
-Allows to specify the mods directory (default is the Equilinox execution directory + `/mods`). E.g.: `-EmlModsDir="C:/Program Files/Steam/steamapps/common/Equilinox/mods2"`
+##### `-EmkLogFile`
+In combination with an absolute path to a file, allows the location of the `emk.log` file to be changed.<br>
+*Debug print: `[LaunchHelper] Log file manually set to 'PATH'`*
+
+##### `-EmlNativesDir`
+In combination with an absolute path to a directory, allows the location of where natives get extracted to and used from to be changed.<br>
+*Debug print: `[LaunchHelper] Natives directory manually set to 'PATH'`*
+
+##### `-EmlModsDir`
+In combination with an absolute path to a directory, allows the location of the directory which is searched for mods to be changed.<br>
+*Debug print: `[LaunchHelper] Mods directory manually set to 'PATH'`*
+
+---
+
+##### Launching a Jar with extra Launch Arguments
+Open a command prompt window on Windows or a terminal window on Linux and macOS and type `java -jar "PATH_TO_JAR" ARGUMENTS`. Launch arguments start 
+with a hyphen and have to be separated by a space; launch arguments that require a file or directory path to be specified are used like this: 
+`ARGUMENT="PATH"`. Hit enter to start the Jar. You can verify if a launch argument has been applied correctly by checking if its debug message was
+printed.
